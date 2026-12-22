@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiplanazo — Todo es mas lindo con un chipa</title>
+  <style>
+    :root {
+      --bg: #fff8ee;
+      --card: #ffffff;
+      --ink: #2b1b12;
+      --muted: #6b5344;
+      --accent: #e06d1b;
+      --accent-dark: #b9530c;
+      --border: #ecd7be;
+      --ok-bg: #eef8f0;
+      --ok-ink: #1e6b34;
+      --err-bg: #fdeeee;
+      --err-ink: #9c1f1f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #f39c2b, var(--accent));
+      color: #fff;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 2rem;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.96;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 14px rgba(43, 27, 18, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      color: var(--accent-dark);
+    }
+
+    .horarios {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .contacto-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.05rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font: inherit;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .contador {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .aviso {
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .aviso.ok { display: block; background: var(--ok-bg); color: var(--ok-ink); }
+    .aviso.err { display: block; background: var(--err-bg); color: var(--err-ink); }
+
+    .lista-resenas {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .resena {
+      border: 1px solid var(--border);
+      background: #fffcf7;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .resena p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0 1rem 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chiplanazo</h1>
+    <p>Todo es mas lindo con un chipa · Necochea y Quequén</p>
+  </header>
+
+  <main>
+    <section class="card" aria-label="Información y horarios">
+      <h2>Horarios y pedidos</h2>
+      <ul class="horarios">
+        <li><strong>Lunes:</strong> 13:00 a 21:30</li>
+        <li><strong>Martes:</strong> 13:30 a 21:30</li>
+        <li><strong>Miércoles:</strong> 13:30 a 22:00</li>
+        <li><strong>Jueves:</strong> 13:00 a 22:00</li>
+        <li><strong>Viernes:</strong> 13:00 a 23:00</li>
+        <li><strong>Sábados:</strong> 13:00 a 23:45</li>
+        <li><strong>Domingos:</strong> Solo por WhatsApp (consultar menú disponible)</li>
+      </ul>
+      <div class="contacto-links">
+        <a class="btn" href="https://wa.me/5492262219436" target="_blank" rel="noopener">WhatsApp 2262-219436</a>
+        <a class="btn" href="https://walfy.app/chiplanazo" target="_blank" rel="noopener">Menú en Walfy</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-resenas">
+      <h2 id="titulo-resenas">Reseñas de clientes</h2>
+      <div id="lista-resenas" class="lista-resenas">
+        <p class="contador">Cargando reseñas aprobadas...</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Dejá tu comentario</h2>
+      <form id="form-resena">
+        <label for="texto-resena" class="contador">Contanos cómo te salieron los chipás (entre 3 y 400 caracteres):</label>
+        <textarea
+          id="texto-resena"
+          name="texto"
+          maxlength="400"
+          placeholder="Ej.: Increíbles chipás calientes, llegó súper rápido a Necochea."
+          required
+        ></textarea>
+        <div class="form-footer">
+          <span id="contador-chars" class="contador">0 / 400</span>
+          <button id="btn-enviar" type="submit" class="btn">Enviar reseña</button>
+        </div>
+        <div id="aviso-resena" class="aviso" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Chiplanazo · IG @chiplanazo_beach · FB @chiplanazobeach · chiplanazobeach@gmail.com
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      query,
+      where,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARjFwLfycKchyba5NV4M1tCAIbLA4sSbQ",
+      authDomain: "chiplanazo-comentarios.firebaseapp.com",
+      projectId: "chiplanazo-comentarios",
+      storageBucket: "chiplanazo-comentarios.firebasestorage.app",
+      messagingSenderId: "274692321759",
+      appId: "1:274692321759:web:18b3921debcc5d8f25146a",
+      measurementId: "G-65GJ7C04N0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, "comentarios_chiplanazo");
+
+    export async function enviarComentario(texto) {
+      const limpio = (texto || "").trim();
+      if (limpio.length <= 2 || limpio.length > 400) {
+        throw new Error("El comentario debe tener entre 3 y 400 caracteres.");
+      }
+      await addDoc(colRef, {
+        texto: limpio,
+        aprobado: false,
+        creadoEn: serverTimestamp()
+      });
+    }
+
+    export async function cargarComentariosAprobados() {
+      const q = query(colRef, where("aprobado", "==", true));
+      const snap = await getDocs(q);
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    }
+
+    const form = document.getElementById("form-resena");
+    const textarea = document.getElementById("texto-resena");
+    const contador = document.getElementById("contador-chars");
+    const btnEnviar = document.getElementById("btn-enviar");
+    const aviso = document.getElementById("aviso-resena");
+    const lista = document.getElementById("lista-resenas");
+
+    function mostrarAviso(tipo, mensaje) {
+      aviso.className = `aviso ${tipo}`;
+      aviso.textContent = mensaje;
+    }
+
+    textarea.addEventListener("input", () => {
+      contador.textContent = `${textarea.value.length} / 400`;
+    });
+
+    async function renderResenas() {
+      try {
+        const aprobadas = await cargarComentariosAprobados();
+        lista.innerHTML = "";
+
+        if (!aprobadas.length) {
+          const vacio = document.createElement("p");
+          vacio.className = "contador";
+          vacio.textContent = "Todavía no hay reseñas publicadas.";
+          lista.appendChild(vacio);
+          return;
+        }
+
+        for (const item of aprobadas) {
+          if (item.aprobado !== true || typeof item.texto !== "string") continue;
+          const card = document.createElement("article");
+          card.className = "resena";
+          const p = document.createElement("p");
+          p.textContent = item.texto;
+          card.appendChild(p);
+          lista.appendChild(card);
+        }
+      } catch (err) {
+        lista.innerHTML = "";
+        const errorMsg = document.createElement("p");
+        errorMsg.className = "contador";
+        errorMsg.textContent = "No se pudieron cargar las reseñas en este momento.";
+        lista.appendChild(errorMsg);
+        console.error(err);
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnEnviar.disabled = true;
+      aviso.className = "aviso";
+
+      try {
+        await enviarComentario(textarea.value);
+        textarea.value = "";
+        contador.textContent = "0 / 400";
+        mostrarAviso("ok", "¡Gracias! Tu comentario quedó pendiente de aprobación.");
+      } catch (err) {
+        mostrarAviso("err", err?.message || "No se pudo enviar el comentario. Intentá de nuevo.");
+      } finally {
+        btnEnviar.disabled = false;
+      }
+    });
+
+    renderResenas();
+  </script>
+</body>
+</html>
