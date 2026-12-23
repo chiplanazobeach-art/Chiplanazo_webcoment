@@ -155,6 +155,21 @@
       white-space: pre-wrap;
     }
 
+    .respuesta-negocio {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.75rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: #fff2e5;
+      color: var(--muted);
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+
+    .respuesta-negocio strong {
+      color: var(--accent-dark);
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -298,6 +313,20 @@
           const p = document.createElement("p");
           p.textContent = item.texto;
           card.appendChild(p);
+
+          const textoRespuesta =
+            typeof item.respuesta === "string" ? item.respuesta.trim() : "";
+          if (textoRespuesta) {
+            const respuesta = document.createElement("div");
+            respuesta.className = "respuesta-negocio";
+
+            const etiqueta = document.createElement("strong");
+            etiqueta.textContent = "Respuesta de Chiplanazo: ";
+            respuesta.appendChild(etiqueta);
+            respuesta.appendChild(document.createTextNode(textoRespuesta));
+            card.appendChild(respuesta);
+          }
+
           lista.appendChild(card);
         }
       } catch (err) {
