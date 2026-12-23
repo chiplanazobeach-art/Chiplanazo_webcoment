@@ -218,7 +218,7 @@
     Chiplanazo · IG @chiplanazo_beach · FB @chiplanazobeach · chiplanazobeach@gmail.com
   </footer>
 
-  <script type="module">
+<script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import {
       getFirestore,
@@ -293,11 +293,36 @@
 
         for (const item of aprobadas) {
           if (item.aprobado !== true || typeof item.texto !== "string") continue;
+
           const card = document.createElement("article");
           card.className = "resena";
+
           const p = document.createElement("p");
           p.textContent = item.texto;
           card.appendChild(p);
+
+          const textoRespuesta =
+            typeof item.respuesta === "string"
+              ? item.respuesta.trim()
+              : typeof item.Respuesta === "string"
+                ? item.Respuesta.trim()
+                : "";
+
+          if (textoRespuesta) {
+            const boxResp = document.createElement("div");
+            boxResp.className = "respuesta-negocio";
+
+            const etiqueta = document.createElement("strong");
+            etiqueta.textContent = "Chiplanazo: ";
+
+            const cuerpo = document.createElement("span");
+            cuerpo.textContent = textoRespuesta;
+
+            boxResp.appendChild(etiqueta);
+            boxResp.appendChild(cuerpo);
+            card.appendChild(boxResp);
+          }
+
           lista.appendChild(card);
         }
       } catch (err) {
@@ -331,3 +356,55 @@
   </script>
 </body>
 </html>
+getElementById("aviso-resena");
+    const lista = document.getElementById("lista-resenas");
+
+    function mostrarAviso(tipo, mensaje) {
+      aviso.className = `aviso ${tipo}`;
+      aviso.textContent = mensaje;
+    }
+
+    textarea.addEventListener("input", () => {
+      contador.textContent = `${textarea.value.length} / 400`;
+    });
+
+    async function renderResenas() {
+      try {
+        const aprobadas = await cargarComentariosAprobados();
+        lista.innerHTML = "";
+
+        if (!aprobadas.length) {
+          const vacio = document.createElement("p");
+          vacio.className = "contador";
+          vacio.textContent = "Todavía no hay reseñas publicadas.";
+          lista.appendChild(vacio);
+          return;
+        }
+
+        for (const item of aprobadas) {
+          if (item.aprobado !== true || typeof item.texto !== "string") continue;
+          const card = document.createElement("article");
+          card.className = "resena";
+          const p = document.createElement("p");
+          p.textContent = item.texto;
+          card.appendChild(p);
+          lista.appendChild(card);
+        }
+      } catch (err) {
+        lista.innerHTML = "";
+        const errorMsg = document.createElement("p");
+        errorMsg.className = "contador";
+        errorMsg.textContent = "No se pudieron cargar las reseñas en este momento.";
+        lista.appendChild(errorMsg);
+        console.error(err);
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnEnviar.disabled = true;
+      aviso.className = "aviso";
+
+      try {
+        await enviarComentario(textarea.value);
+        textare
